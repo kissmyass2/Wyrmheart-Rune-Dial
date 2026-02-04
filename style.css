@@ -1,0 +1,97 @@
+@keyframes fadeIn {from{opacity:0}to{opacity:1}}
+@keyframes breathe {0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes spin {from{transform:rotate(0)}to{transform:rotate(360)}}
+@keyframes emblemPulse {0%,100%{opacity:.85}50%{opacity:1}}
+
+body{
+margin:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+svg{
+width:500px;
+height:500px;
+animation:fadeIn .6s ease-out forwards;
+}
+
+.inner-wheel{
+fill:#3b2f2a;
+cursor:grab;
+}
+
+/* Allow dragging outer image */
+#outerWheel { cursor:grab; }
+
+.letter{
+fill:#f5f2ed;
+font-size:20px;
+font-weight:700;
+text-anchor:middle;
+dominant-baseline:middle;
+pointer-events:none;
+text-shadow:0 0 6px white;
+}
+
+.letter-dot{fill:#3b2f2a;}
+
+#centerCore{pointer-events:none;}
+
+#corePulse{
+transform-origin:0 0;
+animation:breathe 2.8s ease-in-out infinite;
+}
+
+#rotRing{
+transform-origin:0 0;
+animation:spin 18s linear infinite;
+}
+
+.coreOuterRing{
+fill:none;
+stroke:#2b1d12;
+stroke-width:4;
+}
+
+.rotOuter{
+fill:none;
+stroke:#f5f2ed;
+opacity:.3;
+}
+
+.rotInner{
+fill:none;
+stroke:#2b1d12;
+opacity:.6;
+}
+
+.coreHalo{
+fill:none;
+stroke:#f5f2ed;
+opacity:.15;
+}
+
+.emblemImage{
+animation:emblemPulse 2.8s ease-in-out infinite;
+}
+
+.emblemFrame{
+fill:none;
+stroke:#2b1d12;
+stroke-width:4;
+}
+
+.emblemFrameInner{
+fill:none;
+stroke:#f5f2ed;
+opacity:.35;
+}
+
+.emblemHighlight{
+fill:none;
+stroke:#f5f2ed;
+opacity:.1;
+}
